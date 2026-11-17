@@ -192,7 +192,7 @@ mapkey("n", "<leader>s", function() Snacks.picker.lsp_symbols() end, { desc = "F
 mapkey("n", "<leader>S", function() Snacks.picker.lsp_workspace_symbols() end, { desc = "Workspace LSP symbols" })
 mapkey("n", "<leader>t", function() Snacks.picker.colorschemes() end, { desc = "Workspace LSP symbols" })
 mapkey("n", "<leader>x", function() sops.edit() end, { desc = "Edit sops file" })
-mapkey("n", "<leader>.", function() MiniFiles.open(vim.api.nvim_buf_get_name(0)) end,
+mapkey("n", "<leader>.", function() MiniFiles.open(vim.api.nvim_buf_get_name(0), false) end,
 	{ desc = "Workspace LSP symbols" })
 mapkey("n", "<leader>!", function() Snacks.picker.notifications() end, { desc = "Notifications" })
 mapkey("n", "gd", function() Snacks.picker.lsp_definitions() end, { desc = "Goto Definition" })
