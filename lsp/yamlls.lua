@@ -18,6 +18,14 @@ return {
 							'*.lima.yaml',
 						},
 					},
+					{
+						name = 'patroni.yml',
+						description = 'Patroni config (hand-written)',
+						url = 'file://' .. vim.fn.expand('~/.config/nvim/schemas/patroni.json'),
+						fileMatch = {
+							'**/postgres/compose/configs/patroni.yml',
+						},
+					},
 				},
 			}),
 		},

@@ -104,6 +104,7 @@ vim.lsp.enable({
 	"cssls",
 	"bashls",
 	"buf_ls",
+	"terraformls",
 })
 
 -- Ensure mason packages are installed
@@ -123,6 +124,7 @@ local mason_packages = {
 	"html-lsp",
 	"bash-language-server",
 	"buf",
+	"terraform-ls",
 }
 registry.refresh(function()
 	for _, pkg_name in ipairs(mason_packages) do
