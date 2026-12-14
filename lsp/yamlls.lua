@@ -26,6 +26,15 @@ return {
 							'**/postgres/compose/configs/patroni.yml',
 						},
 					},
+					{
+						name = 'talos machine config',
+						description = 'Talos v1.14 machine config',
+						url = 'https://docs.siderolabs.com/talos/v1.14/schemas/config.schema.json',
+						fileMatch = {
+							'controlplane.yaml',
+							'worker.yaml',
+						},
+					},
 				},
 			}),
 		},
