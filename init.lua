@@ -44,6 +44,8 @@ vim.pack.add({
 	"https://github.com/jake-stewart/multicursor.nvim",
 	"https://github.com/dawidd6/nvim-sops",
 	"https://github.com/akinsho/bufferline.nvim",
+	"https://github.com/nvim-lua/plenary.nvim",
+	"https://github.com/anasinnyk/nvim-k8s-crd",
 })
 require("mason").setup()
 require("snacks").setup({
@@ -87,6 +89,29 @@ require('bufferline').setup({
 		end,
 	},
 })
+local k8s_crd = require('nvim-k8s-crd')
+k8s_crd.setup({
+	cache_dir = "~/.cache/k8s-schemas/",
+	k8s = {
+		file_mask = "*.yaml",
+	},
+})
+-- The plugin mutates a resolved copy of vim.lsp.config.yamlls, which vim.lsp.enable() discards,
+-- so register the generated schema with yamlls ourselves.
+if vim.fn.executable("kubectl") == 1 then
+	local k8s_context = vim.trim(vim.fn.system("kubectl config current-context"))
+	if vim.v.shell_error == 0 and k8s_context ~= "" then
+		vim.lsp.config("yamlls", {
+			settings = {
+				yaml = {
+					schemas = {
+						[vim.fs.joinpath(k8s_crd.config.cache_dir, k8s_context, "all.json")] = k8s_crd.config.k8s.file_mask,
+					},
+				},
+			},
+		})
+	end
+end
 
 -- Setup tree sitters
 -- Enable LSPs
